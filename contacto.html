@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+
+    <title>Contacto | Makeup website</title>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo" aria-label="Inicio"></a>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="tutoriales.html">Tutoriales</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="looks.html">Looks</a></li>
+                <li><a href="contacto.html" class="activo">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="titulo-pagina">
+        <h1>Contacto</h1>
+        <p>Escribime para consultas, turnos o colaboraciones.</p>
+    </div>
+
+    <section>
+        <div class="contacto-wrap">
+
+            <form id="form-contacto">
+
+                <label for="nombre">Nombre
+                    <input type="text" id="nombre" required>
+                </label>
+
+                <label for="email">Mail
+                    <input type="email" id="email" required>
+                </label>
+
+                <label for="motivo">Motivo
+                    <select id="motivo">
+                        <option>Consulta</option>
+                        <option>Maquillaje social</option>
+                        <option>Colaboracion</option>
+                        <option>Otro</option>
+                    </select>
+                </label>
+
+                <label for="mensaje">Mensaje
+                    <textarea id="mensaje" required></textarea>
+                </label>
+
+                <button type="submit" class="boton-simple">Enviar</button>
+
+            </form>
+
+            <p class="mensaje-ok"></p>
+
+            <div class="redes">
+                <p>Instagram: <a href="https://www.instagram.com/rrenatamakeup" target="_blank" rel="noopener">@rrenatamakeup</a></p>
+                <p>Mail: <a href="mailto:makeupwebsite@gmail.com.com">makeupwebsite@gmail.com</a></p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>Makeup website</p>
+        <p><a href="https://www.instagram.com/rrenatamakeup" target="_blank" rel="noopener">Instagram</a> y <a href="mailto:tumail@ejemplo.com">mail de contacto</a></p>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>
