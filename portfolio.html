@@ -5,98 +5,313 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio de Renata Martín</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
+    /* ---------- Variables y base ---------- */
+    :root {
+      --ciruela: #3d1f2e;
+      --malva: #ab7f8e;
+      --rosa: #f6c9d9;
+      --crema: #fff3ee;
+      --acento: #ffe27a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      background-color: #ab7f8e;
-      color: white;
-      font-family: Arial, Helvetica, sans-serif;
-      text-align: center;
+      font-family: 'Poppins', Arial, Helvetica, sans-serif;
+      color: var(--crema);
+      background: linear-gradient(160deg, #ab7f8e 0%, #8a5d70 55%, #5e3a4d 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
     }
 
-    header {
-      padding: 40px 20px 10px;
-    }
-
-    h1 {
-      font-size: 34px;
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      margin: 0;
     }
 
     h2 {
-      font-size: 28px;
-      margin: 40px 0 20px;
+      font-size: 34px;
+      margin-bottom: 8px;
     }
 
-    p {
+    .subtitulo-seccion {
+      margin: 0 0 30px;
+      opacity: .85;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 70px 24px 10px;
+    }
+
+    /* ---------- HERO (GRID) ---------- */
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px 40px;
+      display: grid;                      /* GRID */
+      grid-template-columns: 1.6fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    header h1 {
+      font-size: 64px;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    header h1 span { color: var(--rosa); }
+
+    header p {
       font-size: 18px;
+      max-width: 560px;
+      margin: 0 0 14px;
     }
 
-    #materias p {
-      display: inline-block;
-      background-color: #ddd;
-      color: #222;
-      font-weight: bold;
-      padding: 10px 25px;
-      margin: 5px;
+    /* Avatar: cambiá las iniciales por <img src="tu-foto.jpg" alt="Renata Martín"> cuando tengas foto */
+    .avatar {
+      width: 280px;
+      height: 280px;
+      justify-self: center;
+      display: flex;                      /* FLEX para centrar las iniciales */
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--rosa);
+      color: var(--ciruela);
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 800;
+      font-size: 90px;
+      border: 8px solid var(--crema);
+      box-shadow: 14px 14px 0 var(--ciruela);
     }
 
-    article img {
-      width: 70%;
-      max-width: 600px;
-      margin-bottom: 30px;
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
 
-    main {
-      padding-bottom: 40px;
+    /* ---------- MATERIAS (GRID) ---------- */
+    .materias {
+      display: grid;                      /* GRID */
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
-    a {
-      color: white;
-      font-weight: bold;
+    .materia {
+      background: var(--ciruela);
+      border-radius: 22px;
+      padding: 28px;
+      border-top: 6px solid var(--acento);
     }
+
+    .materia h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--rosa);
+    }
+
+    .materia p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* ---------- PROYECTOS (GRID) ---------- */
+    .proyectos {
+      display: grid;                      /* GRID */
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .proyecto {
+      display: flex;                      /* FLEX en columna: imagen arriba, texto abajo */
+      flex-direction: column;
+      background: var(--crema);
+      color: var(--ciruela);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    /* El primer proyecto ocupa las 2 columnas */
+    .proyecto:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .proyecto img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .proyecto:first-child img { height: 380px; }
+
+    .proyecto-info {
+      flex: 1;
+      padding: 24px 28px 28px;
+    }
+
+    .materia-tag {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--malva);
+    }
+
+    .proyecto h3 {
+      font-size: 26px;
+      margin: 4px 0 10px;
+    }
+
+    .proyecto p {
+      margin: 0 0 16px;
+      font-size: 15px;
+    }
+
+    /* ---------- CHIPS (FLEX) ---------- */
+    .chips {
+      display: flex;                      /* FLEX */
+      flex-wrap: wrap;
+      gap: 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .chips li {
+      background: var(--rosa);
+      color: var(--ciruela);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 30px;
+    }
+
+    .herramientas .chips li {
+      background: var(--crema);
+      font-size: 15px;
+      padding: 8px 20px;
+    }
+
+    /* ---------- FOOTER (FLEX) ---------- */
+    footer {
+      margin-top: 80px;
+      padding: 40px;
+      background: var(--ciruela);
+      display: flex;                      /* FLEX */
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer p { margin: 0; }
+
+    footer a,
+    footer .mail {
+      color: var(--acento);
+      font-weight: 600;
+    }
+
+   
+    
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Portfolio de Renata Martín</h1>
-    <p>Estudiante de Licenciatura en Comunicación Digital</p>
-    <p>Universidad de Palermo</p>
+  <header id="inicio">
+    <div>
+      <h1>Holaa, soy <span>Renata</span></h1>
+      <p>Estudio Comunicación Digital en la Universidad de Palermo. Me gusta la publicidad, el diseño y armar contenido.</p>
+    </div>
+
+    <div class="avatar">RM</div>
   </header>
 
-  <main>
-    <section id="materias">
-      <h2>Materias</h2>
-      <p>Comunicación Digital 1</p>
-      <p>Publicidad 1</p>
-      <p>Contenidos y Creatividad 1</p>
-    </section>
 
-    <section id="proyectos">
-      <h2>Proyectos</h2>
 
-      <article>
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    
+
+    <div class="proyectos">
+
+      <article class="proyecto">
         <img src="maquillaje.png" alt="Web de maquillaje">
+        <div class="proyecto-info">
+          <span class="materia-tag">Contenidos y Creatividad 1</span>
+          <h3>Web de maquillaje</h3>
+          <p>Programé en HTML y CSS el index de una web de maquillaje con tutoriales, técnicas, consejos y productos, para que cualquiera arme su look paso a paso. </p>
+          <ul class="chips">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Diseño web</li>
+          </ul>
+        </div>
       </article>
 
-      <article>
-        <p><small>Desarrollo HTML y CSS del index · Contenidos y Creatividad 1</small></p>
-    </article>
+      <article class="proyecto">
+        <img src="Secretos.png" alt="Web Secret Studio">
+        <div class="proyecto-info">
+          <span class="materia-tag">Comunicación Digital 1</span>
+          <h3>Secret Studio</h3>
+          <p>Realicé una web desde Figma, con piezas gráficas hechas por mí, para un estudio de fotografía y eventos. </p>
+          <ul class="chips">
+            <li>Figma</li>
+            <li>Wireframe</li>
+            <li>Piezas gráficas</li>
+          </ul>
+        </div>
+      </article>
 
-      <article>
-        <img src="secretos.png" alt="Web Secret Studio">
-        <p><small>Desarrollo de pagina web desde Figma con piezas graficas propias · Comunicacion digital 1 </small></p>
-    </article>
+      <article class="proyecto">
+        <img src="Piezas graficas.png" alt="Piezas gráficas de la campaña Allegra">
+        <div class="proyecto-info">
+          <span class="materia-tag">Publicidad 1</span>
+          <h3>Campaña Allegra</h3>
+          <p>Diseñé las piezas gráficas para Allegra, mi emprendimiento de bikinis, dentro de una campaña de comunicación completa. </p>
+          <ul class="chips">
+            <li>Branding</li>
+            <li>Campaña</li>
+            <li>Piezas gráficas</li>
+          </ul>
+        </div>
+      </article>
 
-      <article>
-        <img src="piezas graficas.png" alt="Piezas gráficas de la campaña Allegra">
-        <p><small>Desarrollo de piezas gráficas para el emprendimiento Allegra · Publicidad 1</small></p>
-    </article>
+    </div>
+  </section>
 
-    </section>
+  <section id="herramientas" class="herramientas">
+    <h2>Herramientas</h2>
+    
 
+    <ul class="chips">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>Figma</li>
+      <li>Canva</li>
+      <li>Visual Studio Code</li>
+      <li>GitHub</li>
+    </ul>
+  </section>
+
+  <footer id="contacto">
+    <p>¿Charlamos? Mandame un mail a <span class="mail">renatamartingaletti@gmail.com</span></p>
     <a href="index.html">Volver al inicio</a>
-  </main>
+  </footer>
 
 </body>
 </html>
